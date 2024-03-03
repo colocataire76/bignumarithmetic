@@ -1,8 +1,9 @@
-package bignumarithmetic; // REMOVE THIS LINE BEFORE SUBMITTING
+
 
 // FROM OPENDSA
 
-class Link { // Singly linked list node class
+class Link  {
+    public Link curr; // Singly linked list node class
     private Object e; // Value for this node
     private Link n; // Point to next node in list
 

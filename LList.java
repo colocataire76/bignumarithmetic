@@ -1,15 +1,15 @@
-package bignumarithmetic; // REMOVE THIS LINE BEFORE SUBMITTING
+
 
 import java.util.NoSuchElementException;
 
 // Linked list implementation
 class LList implements List {
-    private Link head; // Pointer to list header
+    Link head; // Pointer to list header
     private Link tail; // Pointer to last element
-    private Link curr; // Access to current element
+    public Link curr; // Access to current element
     private int listSize; // Size of list
 
-// Constructors
+    // Constructors
     LList(int size) {
         this();
     } // Constructor -- Ignore size
@@ -20,7 +20,7 @@ class LList implements List {
     }
 
 
-// Remove all elements
+    // Remove all elements
     public void clear() {
         curr = tail = new Link(null); // Create trailer
         head = new Link(tail); // Create header
@@ -28,7 +28,7 @@ class LList implements List {
     }
 
 
-// Insert "it" at current position
+    // Insert "it" at current position
     public boolean insert(Object it) {
         curr.setNext(new Link(curr.element(), curr.next()));
         curr.setElement(it);
@@ -39,7 +39,7 @@ class LList implements List {
     }
 
 
-// Append "it" to list
+    // Append "it" to list
     public boolean append(Object it) {
         tail.setNext(new Link(null));
         tail.setElement(it);
@@ -49,12 +49,12 @@ class LList implements List {
     }
 
 
-// Remove and return current element
+    // Remove and return current element
     public Object remove() throws NoSuchElementException {
         if (curr == tail) // Nothing to remove
             throw new NoSuchElementException("remove() in LList has current of "
-                + curr + " and size of " + listSize
-                + " that is not a a valid element");
+                    + curr + " and size of " + listSize
+                    + " that is not a a valid element");
         Object it = curr.element(); // Remember value
         curr.setElement(curr.next().element()); // Pull forward the next element
         if (curr.next() == tail)
@@ -75,7 +75,7 @@ class LList implements List {
     } // Set curr at list end
 
 
-// Move curr one step left; no change if now at front
+    // Move curr one step left; no change if now at front
     public void prev() {
         if (head.next() == curr)
             return; // No previous element
@@ -87,7 +87,7 @@ class LList implements List {
     }
 
 
-// Move curr one step right; no change if now at end
+    // Move curr one step right; no change if now at end
     public void next() {
         if (curr != tail)
             curr = curr.next();
@@ -99,7 +99,7 @@ class LList implements List {
     } // Return list length
 
 
-// Return the position of the current element
+    // Return the position of the current element
     public int currPos() {
         Link temp = head.next();
         int i;
@@ -109,7 +109,7 @@ class LList implements List {
     }
 
 
-// Move down list to "pos" position
+    // Move down list to "pos" position
     public boolean moveToPos(int pos) {
         if ((pos < 0) || (pos > listSize))
             return false;
@@ -120,23 +120,23 @@ class LList implements List {
     }
 
 
-// Return true if current position is at end of the list
+    // Return true if current position is at end of the list
     public boolean isAtEnd() {
         return curr == tail;
     }
 
 
-// Return current element value.
+    // Return current element value.
     public Object getValue() throws NoSuchElementException {
         if (curr == tail) // No current element
             throw new NoSuchElementException(
-                "getvalue() in LList has current of " + curr + " and size of "
-                    + listSize + " that is not a a valid element");
+                    "getvalue() in LList has current of " + curr + " and size of "
+                            + listSize + " that is not a a valid element");
         return curr.element();
     }
 
 
-// Check if the list is empty
+    // Check if the list is empty
     public boolean isEmpty() {
         return listSize == 0;
     }

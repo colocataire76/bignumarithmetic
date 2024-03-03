@@ -1,4 +1,4 @@
-package bignumarithmetic; // REMOVE THIS LINE BEFORE SUBMITTING
+
 
 // FROM OPENDSA
 
@@ -7,7 +7,7 @@ class LStack implements Stack {
     private Link top; // Pointer to first element
     private int size; // Number of elements
 
-// Constructors
+    // Constructors
     LStack() {
         top = null;
         size = 0;
@@ -20,14 +20,14 @@ class LStack implements Stack {
     }
 
 
-// Reinitialize stack
+    // Reinitialize stack
     public void clear() {
         top = null;
         size = 0;
     }
 
 
-// Put "it" on stack
+    // Put "it" on stack
     public boolean push(Object it) {
         top = new Link(it, top);
         size++;
@@ -35,7 +35,7 @@ class LStack implements Stack {
     }
 
 
-// Remove "it" from stack
+    // Remove "it" from stack
     public Object pop() {
         if (top == null)
             return null;
@@ -53,13 +53,13 @@ class LStack implements Stack {
     }
 
 
-// Return stack length
+    // Return stack length
     public int length() {
         return size;
     }
 
 
-// Check if the stack is empty
+    // Check if the stack is empty
     public boolean isEmpty() {
         return size == 0;
     }
