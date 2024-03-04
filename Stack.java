@@ -1,4 +1,3 @@
-
 // FROM OPENDSA
 
 public interface Stack { // Stack class ADT
