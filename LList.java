@@ -1,3 +1,6 @@
+
+import java.util.NoSuchElementException;
+
 // Linked list implementation
 class LList implements List {
     Link head; // Pointer to list header
