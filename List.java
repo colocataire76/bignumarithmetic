@@ -1,4 +1,3 @@
-
 // List class ADT. Generalize by using "Object" for the element type.
 public interface List { // List class ADT
     // Remove all contents from the list, so it is once again empty

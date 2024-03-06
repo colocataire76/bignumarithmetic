@@ -1,4 +1,3 @@
-
 class Link  {
     public Link curr; // Singly linked list node class
     private Object e; // Value for this node
