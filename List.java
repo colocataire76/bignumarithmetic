@@ -1,5 +1,3 @@
-package bignumarithmetic;
-import java.util.NoSuchElementException;
 
 // List class ADT. Generalize by using "Object" for the element type.
 public interface List { // List class ADT

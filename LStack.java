@@ -1,5 +1,3 @@
-package bignumarithmetic;
-// FROM OPENDSA
 
 // Linked stack implementation
 class LStack implements Stack {

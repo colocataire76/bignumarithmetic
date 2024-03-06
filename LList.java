@@ -1,5 +1,3 @@
-package bignumarithmetic;
-import java.util.NoSuchElementException;
 
 // Linked list implementation
 class LList implements List {

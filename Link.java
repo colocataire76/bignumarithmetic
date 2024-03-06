@@ -1,5 +1,3 @@
-package bignumarithmetic;
-// FROM OPENDSA
 
 class Link  {
     public Link curr; // Singly linked list node class
