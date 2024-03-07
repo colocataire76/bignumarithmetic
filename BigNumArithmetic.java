@@ -72,10 +72,6 @@ public class BigNumArithmetic {
             // Make a new String array that will have only digits and operators.
             // This for loop will add those.
             String[] line = new String[linetemp.length - blankcount];
-            // String is automatically invalid if length is even
-            if (line.length % 2 == 0) {
-                continue;
-            }
 
             Integer lineit = 0;
             for (int i = 0; i < linetemp.length; i++) {
@@ -89,16 +85,19 @@ public class BigNumArithmetic {
             linet = null;
             blankcount = null;
             lineit = null;
+            System.gc();
             /**
              * A for loop is needed to iterate through each
              * String for making linked lists to push into the stack.
              * It also calls the math methods to do the actual math.
              */
+            LList int2;
+            LList int1;
             for (int i = 0; i < line.length; i++) {
                 LList op = new LList();
                 if (line[i].equals("+")) {
-                    LList int2 = (LList)ops.pop();
-                    LList int1 = (LList)ops.pop();
+                    int2 = (LList)ops.pop();
+                    int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList sum = bna.add(int1, int2);
@@ -143,54 +142,96 @@ public class BigNumArithmetic {
                     }
                 }
                 else if (line[i].equals("-")) {
-                    LList int2 = (LList)ops.pop();
-                    LList int1 = (LList)ops.pop();
+                    int2 = (LList)ops.pop();
+                    int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList difference = bna.subtract(int1, int2);
+                    // After adding, make sure we are at the end of
+                    // each linked list
                     int2.moveToStart();
                     int1.moveToStart();
                     difference.moveToStart();
-                    for (int j = 0; j < int1.length(); j++) {
-                        toprint += int1.getValue();
-                        int1.next();
-                    }
-
-                    toprint += " ";
 
                     for (int j = 0; j < int2.length(); j++) {
-                        toprint += int2.getValue();
+                        toprint = int2.getValue() + toprint;
                         int2.next();
                     }
 
-                    toprint += "- ";
+                    toprint = " " + toprint;
+                    for (int j = 0; j < int1.length(); j++) {
+                        toprint = int1.getValue() + toprint;
+                        int1.next();
+                    }
+
+                    // if at the end, add a space
+                    if (i == line.length - 1)
+                        toprint += " - ";
+                    else
+                        toprint += " =";
+
+                    // One of these could have been zero.
+                    // If so, move it to the end.
+                    if (int1 == difference || int2 == difference) {
+                        difference.moveToStart();
+                        difference.prev();
+                        for (int j = 0; j < difference.length(); j++) {
+                            result = difference.getValue() + result;
+                            difference.next();
+                        }
+                    }
+                    else {
+                        for (int j = 0; j < difference.length(); j++) {
+                            result += difference.getValue();
+                            difference.next();
+                        }
+                    }
                 }
                 else if (line[i].equals("*")) {
-                    LList int2 = (LList)ops.pop();
-                    LList int1 = (LList)ops.pop();
+                    int2 = (LList)ops.pop();
+                    int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList product = bna.multiply(int1, int2);
+                    // After adding, make sure we are at the end of
+                    // each linked list
                     int2.moveToStart();
                     int1.moveToStart();
                     product.moveToStart();
-                    for (int j = 0; j < int1.length(); j++) {
-                        if (int1.isAtEnd())
-                            break;
-                        toprint += int1.getValue();
-                        int1.next();
-                    }
-
-                    toprint += " ";
 
                     for (int j = 0; j < int2.length(); j++) {
-                        if (int2.isAtEnd())
-                            break;
-                        toprint += int2.getValue();
+                        toprint = int2.getValue() + toprint;
                         int2.next();
                     }
 
-                    toprint += "* ";
+                    toprint = " " + toprint;
+                    for (int j = 0; j < int1.length(); j++) {
+                        toprint = int1.getValue() + toprint;
+                        int1.next();
+                    }
+
+                    // if at the end, add a space
+                    if (i == line.length - 1)
+                        toprint += " * ";
+                    else
+                        toprint += " =";
+
+                    // One of these could have been zero.
+                    // If so, move it to the end.
+                    if (int1 == product || int2 == product) {
+                        product.moveToStart();
+                        product.prev();
+                        for (int j = 0; j < product.length(); j++) {
+                            result = product.getValue() + result;
+                            product.next();
+                        }
+                    }
+                    else {
+                        for (int j = 0; j < product.length(); j++) {
+                            result += product.getValue();
+                            product.next();
+                        }
+                    }
                 }
                 else {
                     int ind;
@@ -243,10 +284,10 @@ public class BigNumArithmetic {
     public LList add(LList int1, LList int2) {
         LList sum = new LList();
         // If any operand is zero, return the other integer.
-        if (int1.length() == 1 && (int)int1.getValue() == 0) {
+        if (int1.length() == 1 && (int)int1.curr.element() == 0) {
             return int2;
         }
-        else if (int2.length() == 1 && (int)int2.getValue() == 0) {
+        else if (int2.length() == 1 && (int)int2.curr.element() == 0) {
             return int1;
         }
         int carry = 0;
@@ -257,6 +298,7 @@ public class BigNumArithmetic {
 
         while (int1 != null && int1.curr.element() != null || int2 != null
             && int2.curr.element() != null || carry != 0) {
+            // Values are either the digit or zero.
             Integer val1;
             if (int1.curr.element() != null)
                 val1 = int1 != null && int1.curr != null
@@ -290,10 +332,8 @@ public class BigNumArithmetic {
      *            is the first operand. int2 will be subtracted from this.
      * @param int2
      *            is the second operand. int1 will be subtracted by this.
-     * @return
+     * @return LList with difference
      */
-
-// subtraction method
     public LList subtract(LList int1, LList int2) {
         // by calling upon the comparison helper it then compares the length so
         // that it can know what number is greater then it calls the subtracter
@@ -315,26 +355,43 @@ public class BigNumArithmetic {
     }
 
 
-    // a subtraction helper
+    /**
+     * Subtraction helper
+     * @param int1 int1
+     * @param int2 int2
+     * @return LList
+     */
     private LList subtracter(LList int1, LList int2) {
         // holds the result
         LList difference = new LList();
         LList curr = difference;
         // borrows from the last subtraction
         int transport = 0;
-        while (int1 != null && int1.curr.element() != null || int2 != null
-            && int2.curr.element() != null || transport != 0) {
+        while (int1 != null && int1.curr != null && int1.curr.element() != null || int2 != null &&
+                int2.curr != null && int2.curr.element() != null || transport != 0) {
             // gets value from int1 or 0 if int1 is null
-            int val1 = int1 != null ? (int)int1.curr.element() : 0;
+            Integer val1;
+            if (int1.curr.element() != null)
+                val1 = int1 != null && int1.curr != null
+                    ? (int)int1.curr.element()
+                    : 0;
+            else
+                val1 = 0;
             // gets value from int2 or 0 if int2 is null
-            int val2 = int2 != null ? (int)int2.curr.element() : 0;
+            Integer val2;
+            if (int2.curr.element() != null)
+                val2 = int1 != null && int2.curr != null
+                    ? (int)int2.curr.element()
+                    : 0;
+            else
+                val2 = 0;
             // compute the difference and stores it
             int subtracted = val1 - val2 - transport;
             // it evaluates the borrow/transport
-            if (int1.length() == 1 || int2.length() == 1) {
-                ;
-            }
-            else if (subtracted < 0) {
+            //if (int1.length() == 1 || int2.length() == 1) {
+            //    ;
+          //  }
+            if (subtracted < 0) {
                 subtracted += 10;
                 transport = 1;
             }
@@ -344,9 +401,9 @@ public class BigNumArithmetic {
             // adding the subtracted value to the result list
             curr.curr.setElement(subtracted);
             // moves to the next digits in int1 and int2
-            if (int1 != null)
+            if (int1 != null && int1.curr!=null)
                 int1.curr = int1.curr.next();
-            if (int2 != null)
+            if (int2 != null && int2.curr!=null)
                 int2.curr = int2.curr.next();
             // moving to the next number in the result list
             if (curr.curr.next() == null) {
@@ -355,13 +412,22 @@ public class BigNumArithmetic {
             }
             curr.next();
         }
+        
         // returns the difference
         return difference;
 
     }
 
 
-    // a helper function that compares two numbers int1 && int2
+
+    /**
+     *  a helper function that compares two numbers int1 && int2
+     * @param num1
+     * @param length1
+     * @param num2
+     * @param length2
+     * @return
+     */
     private int comparing(LList num1, int length1, LList num2, int length2) {
         if (length1 > length2) {
             return 1;
@@ -409,10 +475,13 @@ public class BigNumArithmetic {
 
         while (int1 != null && int1.curr.element() != null) {
             // If any operand is zero, the result is automatically zero
-            if (int1.length() == 1 && (int)int1.getValue() == 0 || int2
-                .length() == 1 && (int)int2.getValue() == 0) {
-                multiply.append(0);
+            if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
+                .length() == 1 && (int)int2.curr.element() == 0) {
+                multiply.insert(0);
                 break;
+            }
+            else if (int1.getValue() == null || int2.getValue() == null) {
+                multiply.append(0);
             }
             // a temporary pointer for traversing the result list
             Link temp = multiply.head;
@@ -453,9 +522,9 @@ public class BigNumArithmetic {
                 temp.setNext(new Link(transport, null));
             }
             // moves to the next digit in int1
-            int1.curr = int1.curr.next();
+            int1.next();
             // resets int2 to the beginning of int2
-            int2.curr = multiply.head;
+            int2.moveToStart();
             // updates;
             position++;
 
