@@ -359,7 +359,7 @@ public class BigNumArithmetic {
      * Subtraction helper
      * @param int1 int1
      * @param int2 int2
-     * @return LList
+     * @return LList subtracted
      */
     private LList subtracter(LList int1, LList int2) {
         // holds the result
