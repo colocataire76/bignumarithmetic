@@ -44,7 +44,8 @@ public class BigNumArithmetic {
          * while loop.
          */
         LStack ops = new LStack();
-
+        LList temp = null;
+        
         // Iterate through the entire file.
         while (filescan.hasNext()) {
             ops = new LStack();
@@ -80,6 +81,15 @@ public class BigNumArithmetic {
                     lineit++;
                 }
             }
+            
+            // If even, the result is nothing. Skip the expression.
+            if (line.length % 2 == 0) {
+                for (int i = 0; i < line.length; i++) {
+                    System.out.print(line[i] + " ");
+                }
+                System.out.print("=" + "\n");
+                continue;
+            }
             // We don't need these anymore.
             linetemp = null;
             linet = null;
@@ -91,16 +101,23 @@ public class BigNumArithmetic {
              * String for making linked lists to push into the stack.
              * It also calls the math methods to do the actual math.
              */
-            LList int2;
-            LList int1;
+            LList int2 = null;
+            LList int1 = null;
+            int addcount = 0;
+            int subcount = 0;
+            int mulcount = 0;
             for (int i = 0; i < line.length; i++) {
                 LList op = new LList();
                 if (line[i].equals("+")) {
-                    int2 = (LList)ops.pop();
+                    if (addcount >= 1)
+                        int2 = temp;
+                    else
+                        int2 = (LList)ops.pop();
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList sum = bna.add(int1, int2);
+                    temp = sum;
                     // After adding, make sure we are at the end of
                     // each linked list
                     int2.moveToStart();
@@ -117,13 +134,6 @@ public class BigNumArithmetic {
                         toprint = int1.getValue() + toprint;
                         int1.next();
                     }
-
-                    // if at the end, add a space
-                    if (i == line.length - 1)
-                        toprint += " + ";
-                    else
-                        toprint += " =";
-
                     // One of these could have been zero.
                     // If so, move it to the end.
                     if (int1 == sum || int2 == sum) {
@@ -140,9 +150,14 @@ public class BigNumArithmetic {
                             sum.next();
                         }
                     }
+                    toprint += " +";
+                    addcount++;
                 }
                 else if (line[i].equals("-")) {
-                    int2 = (LList)ops.pop();
+                    if (subcount >= 1)
+                        ;
+                    else
+                        int2 = (LList)ops.pop();
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
@@ -164,12 +179,6 @@ public class BigNumArithmetic {
                         int1.next();
                     }
 
-                    // if at the end, add a space
-                    if (i == line.length - 1)
-                        toprint += " - ";
-                    else
-                        toprint += " =";
-
                     for (int j = 0; j < difference.length(); j++) {
                         result = difference.getValue() + result;
                         difference.next();
@@ -187,10 +196,14 @@ public class BigNumArithmetic {
                     }
                     // The new string has no leading zeroes
                     result = result.substring(ind);
-
+                    toprint += " -";
+                    subcount++;
                 }
                 else if (line[i].equals("*")) {
-                    int2 = (LList)ops.pop();
+                    if (mulcount >= 1)
+                        ;
+                    else
+                        int2 = (LList)ops.pop();
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
@@ -212,17 +225,12 @@ public class BigNumArithmetic {
                         int1.next();
                     }
 
-                    // if at the end, add a space
-                    if (i == line.length - 1)
-                        toprint += " * ";
-                    else
-                        toprint += " =";
-
                     for (int j = 0; j < product.length(); j++) {
                         result += product.getValue();
                         product.next();
                     }
-
+                    toprint += " *";
+                    mulcount++;
                 }
                 else {
                     // ind counts how many zeroes have to be cut.
@@ -248,7 +256,7 @@ public class BigNumArithmetic {
                     ops.push(op);
                 }
             }
-            System.out.println(toprint + "= " + result.toString());
+            System.out.println(toprint + " = " + result.toString());
         }
 
         // Close when done.
@@ -461,71 +469,119 @@ public class BigNumArithmetic {
      * @param int2
      *            is the second operand. int1 will be multiplied by this.
      */
+    /**
+     * Multiplies two integers represented as linked lists and prints the
+     * output.
+     *
+     * @param int1 is the first operand. This will be multiplied by int2.
+     * @param int2 is the second operand. int1 will be multiplied by this.
+     */
     // a function that compute multiplication and returns value
     public LList multiply(LList int1, LList int2) {
         // a node/place to hold the result
         LList multiply = new LList();
-        LList curr = multiply;
         int position = 0;
 
-        while (int1 != null && int1.curr.element() != null) {
-            // If any operand is zero, the result is automatically zero
+        while (int2.curr != null && int2.curr.element() != null) {
             if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
                 .length() == 1 && (int)int2.curr.element() == 0) {
                 multiply.insert(0);
                 break;
             }
-            else if (int1.getValue() == null || int2.getValue() == null) {
-                multiply.append(0);
+            // If any operand is zero, the result is automatically zero
+            LList partialResult = multiplySingle(int1, (int) int2.curr.element());
+            for (int a = 0; a < position; a++) {
+                partialResult.insert(0);
             }
-            // a temporary pointer for traversing the result list
-            Link temp = multiply.head;
-            // transports from the previous multiplication
-            int transport = 0;
-            // changes the position to the right for each new digit in int1
-            for (int i = 0; i < position; i++) {
-                temp = temp.next();
-            }
-            while (int2 != null && int2.curr.element() != null) {
-                // multiplies
-                int product = (int)int1.curr.element() * (int)int2.curr
-                    .element() + transport;
-                // updates the transport
-                transport = product / 10;
-                // update the result digit
-                product %= 10;
-                // this is for creating a new node if the current position in
-                // the result is
-                // empty
+            multiply = addLists(multiply,partialResult);
 
-                if (temp != null && temp.next() == null) {
-                    temp.setNext(new Link(product, null));
-                }
-                else if (temp != null && temp.next() != null) {
-                    // or else updates the current digit in the result
-                    temp.next().setElement(product);
-                }
-                if (temp != null) {
-                    // moves to the new digit in the result list
-                    temp = temp.next();
-                }
-                int2.next();
-
-            }
-            // updates the result for next digit in int1
-            if (transport > 0) {
-                multiply.next();
-            }
-            // moves to the next digit in int1
-            int1.next();
-            // resets int2 to the beginning of int2
-            int2.moveToStart();
-            // updates;
+            int2.next();
             position++;
 
+
         }
-        // returns the result
         return multiply;
     }
+    
+    /**
+     * 
+     * @param list
+     * @param digit
+     * @return
+     */
+    private LList multiplySingle(LList list, int digit) {
+        LList result = new LList();
+        int transport = 0;
 
-}
+        list.moveToEnd();
+        while (list.curr != null && list.curr.element() != null) {
+            int product = (int) list.curr.element() * digit + transport;
+            transport = product / 10;
+            product %= 10;
+            result.insert(product);
+            list.prev();
+        }
+        if (transport > 0) {
+            result.insert(transport);
+        }
+        return result;
+    }
+    
+    /**
+     * TODO CAUSES HEAP ERROR
+     * @param int1
+     * @param int2
+     * @return
+     */
+    private LList addLists(LList int1, LList int2) {
+        LList result = new LList();
+        int transport = 0;
+
+        // Traverse both lists until at least one of them reaches the end
+        int1.moveToStart();
+        int2.moveToStart();
+        while (int1.curr != null || int2.curr != null) {
+            // Get the values of the current nodes (or 0 if the node is null)
+            Integer val1;
+            if (int1.curr.element() != null)
+                val1 = int1 != null && int1.curr != null
+                    ? (int)int1.curr.element()
+                    : 0;
+            else
+                val1 = 0;
+            Integer val2;
+            if (int2.curr.element() != null)
+                val2 = int1 != null && int2.curr != null
+                    ? (int)int2.curr.element()
+                    : 0;
+            else
+                val2 = 0;
+            // Calculate the sum of the current digits and the carry
+            int sum = val1 + val2 + transport;
+            transport = sum / 10;
+            sum %= 10;
+
+            // Insert the sum into the result list
+            result.insert(sum);
+
+            // Move to the previous nodes in both lists
+            if (int1.curr != null) int1.prev();
+            if (int2.curr != null) int2.prev();
+        }
+
+        // If there's a remaining carry, insert it into the result
+        if (transport > 0) {
+            result.insert(transport);
+        }
+        
+        
+        // Revert the result list to get the correct order
+        result.revert();
+
+        return result;
+    }
+
+    }
+
+
+

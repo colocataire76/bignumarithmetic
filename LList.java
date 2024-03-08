@@ -139,4 +139,19 @@ class LList implements List {
     public boolean isEmpty() {
         return listSize == 0;
     }
+    
+    // revert order
+    public void revert() {
+        Link prev = null;
+        Link current  = head.next();
+        Link next = null;
+        while (current != null) {
+            next = current.next();
+            current.setNext(prev);
+            prev = current;
+            current = next;
+        }
+        tail = head.next();
+        head.setNext(prev);
+    }
 }
