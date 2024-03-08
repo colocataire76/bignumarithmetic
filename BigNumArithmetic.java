@@ -170,22 +170,24 @@ public class BigNumArithmetic {
                     else
                         toprint += " =";
 
-                    // One of these could have been zero.
-                    // If so, move it to the end.
-                    if (int1 == difference || int2 == difference) {
-                        difference.moveToStart();
-                        difference.prev();
-                        for (int j = 0; j < difference.length(); j++) {
-                            result = difference.getValue() + result;
-                            difference.next();
+                    for (int j = 0; j < difference.length(); j++) {
+                        result = difference.getValue() + result;
+                        difference.next();
+                    }
+
+                    // ind counts how many zeroes have to be cut.
+                    int ind;
+                    for (ind = 0; ind < result.length(); ind++) {
+                        // equals() is needed, so wrap the character in
+                        // a Character object.
+                        Character ch = result.charAt(ind);
+                        if (!ch.equals('0')) {
+                            break;
                         }
                     }
-                    else {
-                        for (int j = 0; j < difference.length(); j++) {
-                            result += difference.getValue();
-                            difference.next();
-                        }
-                    }
+                    // The new string has no leading zeroes
+                    result = result.substring(ind);
+
                 }
                 else if (line[i].equals("*")) {
                     int2 = (LList)ops.pop();
@@ -216,29 +218,18 @@ public class BigNumArithmetic {
                     else
                         toprint += " =";
 
-                    // One of these could have been zero.
-                    // If so, move it to the end.
-                    if (int1 == product || int2 == product) {
-                        product.moveToStart();
-                        product.prev();
-                        for (int j = 0; j < product.length(); j++) {
-                            result = product.getValue() + result;
-                            product.next();
-                        }
+                    for (int j = 0; j < product.length(); j++) {
+                        result += product.getValue();
+                        product.next();
                     }
-                    else {
-                        for (int j = 0; j < product.length(); j++) {
-                            result += product.getValue();
-                            product.next();
-                        }
-                    }
+
                 }
                 else {
+                    // ind counts how many zeroes have to be cut.
                     int ind;
                     for (ind = 0; ind < line[i].length(); ind++) {
-                        // equals() is needed, so wrap the character in a
-                        // Character
-                        // object
+                        // equals() is needed, so wrap the character in
+                        // a Character object.
                         Character ch = line[i].charAt(ind);
                         if (!ch.equals('0')) {
                             break;
@@ -357,8 +348,11 @@ public class BigNumArithmetic {
 
     /**
      * Subtraction helper
-     * @param int1 int1
-     * @param int2 int2
+     * 
+     * @param int1
+     *            int1
+     * @param int2
+     *            int2
      * @return LList subtracted
      */
     private LList subtracter(LList int1, LList int2) {
@@ -367,8 +361,9 @@ public class BigNumArithmetic {
         LList curr = difference;
         // borrows from the last subtraction
         int transport = 0;
-        while (int1 != null && int1.curr != null && int1.curr.element() != null || int2 != null &&
-                int2.curr != null && int2.curr.element() != null || transport != 0) {
+        while (int1 != null && int1.curr != null && int1.curr.element() != null
+            || int2 != null && int2.curr != null && int2.curr.element() != null
+            || transport != 0) {
             // gets value from int1 or 0 if int1 is null
             Integer val1;
             if (int1.curr.element() != null)
@@ -388,9 +383,9 @@ public class BigNumArithmetic {
             // compute the difference and stores it
             int subtracted = val1 - val2 - transport;
             // it evaluates the borrow/transport
-            //if (int1.length() == 1 || int2.length() == 1) {
-            //    ;
-          //  }
+            // if (int1.length() == 1 || int2.length() == 1) {
+            // ;
+            // }
             if (subtracted < 0) {
                 subtracted += 10;
                 transport = 1;
@@ -399,11 +394,11 @@ public class BigNumArithmetic {
                 transport = 0;
             }
             // adding the subtracted value to the result list
-            curr.curr.setElement(subtracted);
+            curr.insert(subtracted);
             // moves to the next digits in int1 and int2
-            if (int1 != null && int1.curr!=null)
+            if (int1 != null && int1.curr != null)
                 int1.curr = int1.curr.next();
-            if (int2 != null && int2.curr!=null)
+            if (int2 != null && int2.curr != null)
                 int2.curr = int2.curr.next();
             // moving to the next number in the result list
             if (curr.curr.next() == null) {
@@ -412,16 +407,16 @@ public class BigNumArithmetic {
             }
             curr.next();
         }
-        
+
         // returns the difference
         return difference;
 
     }
 
 
-
     /**
-     *  a helper function that compares two numbers int1 && int2
+     * a helper function that compares two numbers int1 && int2
+     * 
      * @param num1
      * @param length1
      * @param num2
@@ -519,7 +514,7 @@ public class BigNumArithmetic {
             }
             // updates the result for next digit in int1
             if (transport > 0) {
-                temp.setNext(new Link(transport, null));
+                multiply.next();
             }
             // moves to the next digit in int1
             int1.next();
