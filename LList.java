@@ -1,6 +1,7 @@
 
-import java.util.NoSuchElementException;
 
+import java.util.NoSuchElementException;
+// FROM OPENDSA, PLUS OUR MODIFICATIONS AT THE BOTTOM
 // Linked list implementation
 class LList implements List {
     Link head; // Pointer to list header
@@ -95,7 +96,8 @@ class LList implements List {
 
     public int length() {
         return listSize;
-    } // Return list length
+    }
+    // Return list length
 
 
     // Return the position of the current element
@@ -140,10 +142,11 @@ class LList implements List {
         return listSize == 0;
     }
     
-    // revert order
+    // END OF OPENDSA STANDARD METHODS
+    
     public void revert() {
         Link prev = null;
-        Link current  = head.next();
+        Link current = head.next();
         Link next = null;
         while (current != null) {
             next = current.next();
@@ -153,5 +156,17 @@ class LList implements List {
         }
         tail = head.next();
         head.setNext(prev);
+    }
+    // Move curr one step left; no change if now at front
+    public void moveToPrev() {
+        if (head.next() == curr)
+            return; // No previous element
+
+        // Traverse down the list to find the previous element
+        Link temp = head;
+        while (temp.next() != curr)
+            temp = temp.next();
+
+        curr = temp;
     }
 }

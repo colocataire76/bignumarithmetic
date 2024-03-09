@@ -44,10 +44,10 @@ public class BigNumArithmetic {
          * while loop.
          */
         LStack ops = new LStack();
-        LList temp = null;
-        
+
         // Iterate through the entire file.
         while (filescan.hasNext()) {
+            LList temp = null;
             ops = new LStack();
             String toprint = "";
             String result = "";
@@ -58,13 +58,10 @@ public class BigNumArithmetic {
             while (linet.isBlank()) {
                 linet = filescan.nextLine();
             }
-            // If we encounter the end, break.
-            if (!filescan.hasNext())
-                break;
             String[] linetemp = linet.split("[\t ]");
             // The results of the split remove the tabs and spaces, but creates
             // blanks as a result. Count those blanks.
-            Integer blankcount = 0;
+            int blankcount = 0;
             for (int i = 0; i < linetemp.length; i++) {
                 if (linetemp[i].isEmpty()) {
                     blankcount++;
@@ -74,27 +71,27 @@ public class BigNumArithmetic {
             // This for loop will add those.
             String[] line = new String[linetemp.length - blankcount];
 
-            Integer lineit = 0;
+            int lineit = 0;
             for (int i = 0; i < linetemp.length; i++) {
                 if (!linetemp[i].isEmpty()) {
                     line[lineit] = linetemp[i];
                     lineit++;
                 }
             }
-            
+
+            // Echo what was inputed
+            for (int i = 0; i < line.length; i++) {
+                toprint += line[i] + " ";
+            }
+
             // If even, the result is nothing. Skip the expression.
             if (line.length % 2 == 0) {
-                for (int i = 0; i < line.length; i++) {
-                    System.out.print(line[i] + " ");
-                }
-                System.out.print("=" + "\n");
+                System.out.println(toprint + "=");
                 continue;
             }
             // We don't need these anymore.
             linetemp = null;
             linet = null;
-            blankcount = null;
-            lineit = null;
             System.gc();
             /**
              * A for loop is needed to iterate through each
@@ -124,16 +121,6 @@ public class BigNumArithmetic {
                     int1.moveToStart();
                     sum.moveToStart();
 
-                    for (int j = 0; j < int2.length(); j++) {
-                        toprint = int2.getValue() + toprint;
-                        int2.next();
-                    }
-
-                    toprint = " " + toprint;
-                    for (int j = 0; j < int1.length(); j++) {
-                        toprint = int1.getValue() + toprint;
-                        int1.next();
-                    }
                     // One of these could have been zero.
                     // If so, move it to the end.
                     if (int1 == sum || int2 == sum) {
@@ -144,13 +131,20 @@ public class BigNumArithmetic {
                             sum.next();
                         }
                     }
+                    else if (addcount >= 1) {
+                        // If we have added before, change the result to fit.
+                        result = "";
+                        for (int j = 0; j < sum.length(); j++) {
+                            result += sum.getValue();
+                            sum.next();
+                        }
+                    }
                     else {
                         for (int j = 0; j < sum.length(); j++) {
                             result += sum.getValue();
                             sum.next();
                         }
                     }
-                    toprint += " +";
                     addcount++;
                 }
                 else if (line[i].equals("-")) {
@@ -167,17 +161,6 @@ public class BigNumArithmetic {
                     int2.moveToStart();
                     int1.moveToStart();
                     difference.moveToStart();
-
-                    for (int j = 0; j < int2.length(); j++) {
-                        toprint = int2.getValue() + toprint;
-                        int2.next();
-                    }
-
-                    toprint = " " + toprint;
-                    for (int j = 0; j < int1.length(); j++) {
-                        toprint = int1.getValue() + toprint;
-                        int1.next();
-                    }
 
                     for (int j = 0; j < difference.length(); j++) {
                         result = difference.getValue() + result;
@@ -196,7 +179,6 @@ public class BigNumArithmetic {
                     }
                     // The new string has no leading zeroes
                     result = result.substring(ind);
-                    toprint += " -";
                     subcount++;
                 }
                 else if (line[i].equals("*")) {
@@ -214,22 +196,10 @@ public class BigNumArithmetic {
                     int1.moveToStart();
                     product.moveToStart();
 
-                    for (int j = 0; j < int2.length(); j++) {
-                        toprint = int2.getValue() + toprint;
-                        int2.next();
-                    }
-
-                    toprint = " " + toprint;
-                    for (int j = 0; j < int1.length(); j++) {
-                        toprint = int1.getValue() + toprint;
-                        int1.next();
-                    }
-
                     for (int j = 0; j < product.length(); j++) {
                         result += product.getValue();
                         product.next();
                     }
-                    toprint += " *";
                     mulcount++;
                 }
                 else {
@@ -250,13 +220,16 @@ public class BigNumArithmetic {
                         newline = "0";
                     // Append each character into the linked list as an integer
                     for (int j = 0; j < newline.length(); j++) {
-                        op.insert(Integer.parseInt(Character.toString(newline
+                        op.insert((int)Integer.parseInt(Character.toString(newline
                             .charAt(j))));
                     }
                     ops.push(op);
                 }
             }
-            System.out.println(toprint + " = " + result.toString());
+            System.out.println(toprint + "= " + result.toString());
+            // If we encounter the end, break.
+            if (!filescan.hasNext())
+                break;
         }
 
         // Close when done.
@@ -267,6 +240,7 @@ public class BigNumArithmetic {
         catch (IOException e) {
             return;
         }
+
     }
 
 
@@ -298,21 +272,21 @@ public class BigNumArithmetic {
         while (int1 != null && int1.curr.element() != null || int2 != null
             && int2.curr.element() != null || carry != 0) {
             // Values are either the digit or zero.
-            Integer val1;
+            int val1;
             if (int1.curr.element() != null)
                 val1 = int1 != null && int1.curr != null
                     ? (int)int1.curr.element()
                     : 0;
             else
                 val1 = 0;
-            Integer val2;
+            int val2;
             if (int2.curr.element() != null)
                 val2 = int1 != null && int2.curr != null
                     ? (int)int2.curr.element()
                     : 0;
             else
                 val2 = 0;
-            Integer added = val1 + val2 + carry;
+            int added = val1 + val2 + carry;
             carry = added / 10;
             added %= 10;
 
@@ -373,7 +347,7 @@ public class BigNumArithmetic {
             || int2 != null && int2.curr != null && int2.curr.element() != null
             || transport != 0) {
             // gets value from int1 or 0 if int1 is null
-            Integer val1;
+            int val1;
             if (int1.curr.element() != null)
                 val1 = int1 != null && int1.curr != null
                     ? (int)int1.curr.element()
@@ -381,7 +355,7 @@ public class BigNumArithmetic {
             else
                 val1 = 0;
             // gets value from int2 or 0 if int2 is null
-            Integer val2;
+            int val2;
             if (int2.curr.element() != null)
                 val2 = int1 != null && int2.curr != null
                     ? (int)int2.curr.element()
@@ -469,119 +443,110 @@ public class BigNumArithmetic {
      * @param int2
      *            is the second operand. int1 will be multiplied by this.
      */
-    /**
-     * Multiplies two integers represented as linked lists and prints the
-     * output.
-     *
-     * @param int1 is the first operand. This will be multiplied by int2.
-     * @param int2 is the second operand. int1 will be multiplied by this.
-     */
     // a function that compute multiplication and returns value
     public LList multiply(LList int1, LList int2) {
-        // a node/place to hold the result
-        LList multiply = new LList();
-        int position = 0;
+        
+        /**
+         *         // a node/place to hold the result
+                LList multiply = new LList();
+                // If any operand is zero, the result is automatically zero
+                if (int1.length() == 1 && (int)int1.getValue() == 0 || int2
+                    .length() == 1 && (int)int2.getValue() == 0) {
+                    multiply.insert(0);
+                    return multiply;
+                }
+                int position = 0;
+        
+                while (int2.curr != null && int2.curr.element() != null) {
+                    int digit = (int)int2.curr.element();
+        
+                    multiplySingle(multiply, int1, digit, position);
+        
+                    int2.next();
+                    position++;
+        
+                }
 
-        while (int2.curr != null && int2.curr.element() != null) {
-            if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
-                .length() == 1 && (int)int2.curr.element() == 0) {
-                multiply.insert(0);
-                break;
-            }
-            // If any operand is zero, the result is automatically zero
-            LList partialResult = multiplySingle(int1, (int) int2.curr.element());
-            for (int a = 0; a < position; a++) {
-                partialResult.insert(0);
-            }
-            multiply = addLists(multiply,partialResult);
-
-            int2.next();
-            position++;
-
-
-        }
         return multiply;
-    }
-    
-    /**
-     * 
-     * @param list
-     * @param digit
-     * @return
-     */
-    private LList multiplySingle(LList list, int digit) {
-        LList result = new LList();
-        int transport = 0;
-
-        list.moveToEnd();
-        while (list.curr != null && list.curr.element() != null) {
-            int product = (int) list.curr.element() * digit + transport;
-            transport = product / 10;
-            product %= 10;
-            result.insert(product);
-            list.prev();
+         */
+        
+        LList product = new LList();
+        // If any operand is zero, return zero.
+        if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2.length() == 1 && (int)int2.curr.element() == 0) {
+            product.insert(0);
+            return product;
         }
-        if (transport > 0) {
-            result.insert(transport);
-        }
-        return result;
-    }
-    
-    /**
-     * TODO CAUSES HEAP ERROR
-     * @param int1
-     * @param int2
-     * @return
-     */
-    private LList addLists(LList int1, LList int2) {
-        LList result = new LList();
         int transport = 0;
-
-        // Traverse both lists until at least one of them reaches the end
+        // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
-        while (int1.curr != null || int2.curr != null) {
-            // Get the values of the current nodes (or 0 if the node is null)
-            Integer val1;
-            if (int1.curr.element() != null)
-                val1 = int1 != null && int1.curr != null
-                    ? (int)int1.curr.element()
-                    : 0;
-            else
-                val1 = 0;
-            Integer val2;
-            if (int2.curr.element() != null)
-                val2 = int1 != null && int2.curr != null
-                    ? (int)int2.curr.element()
-                    : 0;
-            else
-                val2 = 0;
-            // Calculate the sum of the current digits and the carry
-            int sum = val1 + val2 + transport;
-            transport = sum / 10;
-            sum %= 10;
 
-            // Insert the sum into the result list
-            result.insert(sum);
+        while ((int1 != null && int1.curr.element() != null || int2 != null
+            && int2.curr.element() != null || transport != 0) && !int2.isAtEnd()) {
+            for (int i = 0; i < int1.length(); i++) {
+             // Values are either the digit or zero.
+                int val1;
+                if (int1.curr.element() != null)
+                    val1 = int1 != null && int1.curr != null
+                        ? (int)int1.curr.element()
+                        : 0;
+                else
+                    val1 = 0;
+                int val2;
+                if (int2.curr.element() != null)
+                    val2 = int1 != null && int2.curr != null
+                        ? (int)int2.curr.element()
+                        : 0;
+                else
+                    val2 = 0;
+                int mult = val1 * val2 + transport;
+                transport = mult / 10;
+                mult %= 10;
 
-            // Move to the previous nodes in both lists
-            if (int1.curr != null) int1.prev();
-            if (int2.curr != null) int2.prev();
+                int1.next();
+                product.insert(mult);
+            }
+            int2.next();
         }
-
-        // If there's a remaining carry, insert it into the result
-        if (transport > 0) {
-            result.insert(transport);
-        }
-        
-        
-        // Revert the result list to get the correct order
-        result.revert();
-
-        return result;
+        return product;
     }
 
-    }
-
-
-
+//    /**
+//     * 
+//     * @param result
+//     * @param int1
+//     * @param digit
+//     * @param position
+//     */
+//    private void multiplySingle(
+//        LList result,
+//        LList int1,
+//        int digit,
+//        int position) {
+//
+//        int transport = 0;
+//
+//        int1.moveToEnd();
+//        while (int1.curr != null && int1.curr.element() != null) {
+//            int value = (int)int1.curr.element();
+//            int product = value * digit + transport;
+//            transport = product / 10;
+//            product %= 10;
+//            result.insert(product);
+//            int1.moveToPrev();
+//        }
+//        if (transport > 0) {
+//            updateResult(result, transport, position);
+//        }
+//
+//    }
+//
+//
+//    private void updateResult(LList result, int value, int position) {
+//        result.moveToPos(position);
+//        int current = (int)result.curr.element();
+//        result.remove();
+//        result.insert(current + value);
+//
+//    }
+}
