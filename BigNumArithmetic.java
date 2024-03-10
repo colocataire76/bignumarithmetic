@@ -451,18 +451,18 @@ public class BigNumArithmetic {
          * // If any operand is zero, the result is automatically zero
          * if (int1.length() == 1 && (int)int1.getValue() == 0 || int2
          * .length() == 1 && (int)int2.getValue() == 0) {
-         * multiply.insert(0);
-         * return multiply;
+         *  multiply.insert(0);
+         *  return multiply;
          * }
          * int position = 0;
          * 
          * while (int2.curr != null && int2.curr.element() != null) {
-         * int digit = (int)int2.curr.element();
+         *  int digit = (int)int2.curr.element();
          * 
-         * multiplySingle(multiply, int1, digit, position);
+         *  multiplySingle(multiply, int1, digit, position);
          * 
-         * int2.next();
-         * position++;
+         *  int2.next();
+         *  position++;
          * 
          * }
          * 
