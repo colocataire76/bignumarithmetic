@@ -220,8 +220,8 @@ public class BigNumArithmetic {
                         newline = "0";
                     // Append each character into the linked list as an integer
                     for (int j = 0; j < newline.length(); j++) {
-                        op.insert((int)Integer.parseInt(Character.toString(newline
-                            .charAt(j))));
+                        op.insert((int)Integer.parseInt(Character.toString(
+                            newline.charAt(j))));
                     }
                     ops.push(op);
                 }
@@ -267,8 +267,6 @@ public class BigNumArithmetic {
         // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
-        // Based on subtract() and multiply().
-
         while (int1 != null && int1.curr.element() != null || int2 != null
             && int2.curr.element() != null || carry != 0) {
             // Values are either the digit or zero.
@@ -286,6 +284,7 @@ public class BigNumArithmetic {
                     : 0;
             else
                 val2 = 0;
+            // Split the two digits and carry one to the other.
             int added = val1 + val2 + carry;
             carry = added / 10;
             added %= 10;
@@ -445,34 +444,35 @@ public class BigNumArithmetic {
      */
     // a function that compute multiplication and returns value
     public LList multiply(LList int1, LList int2) {
-        
-        /**
-         *         // a node/place to hold the result
-                LList multiply = new LList();
-                // If any operand is zero, the result is automatically zero
-                if (int1.length() == 1 && (int)int1.getValue() == 0 || int2
-                    .length() == 1 && (int)int2.getValue() == 0) {
-                    multiply.insert(0);
-                    return multiply;
-                }
-                int position = 0;
-        
-                while (int2.curr != null && int2.curr.element() != null) {
-                    int digit = (int)int2.curr.element();
-        
-                    multiplySingle(multiply, int1, digit, position);
-        
-                    int2.next();
-                    position++;
-        
-                }
 
-        return multiply;
+        /**
+         * // a node/place to hold the result
+         * LList multiply = new LList();
+         * // If any operand is zero, the result is automatically zero
+         * if (int1.length() == 1 && (int)int1.getValue() == 0 || int2
+         * .length() == 1 && (int)int2.getValue() == 0) {
+         * multiply.insert(0);
+         * return multiply;
+         * }
+         * int position = 0;
+         * 
+         * while (int2.curr != null && int2.curr.element() != null) {
+         * int digit = (int)int2.curr.element();
+         * 
+         * multiplySingle(multiply, int1, digit, position);
+         * 
+         * int2.next();
+         * position++;
+         * 
+         * }
+         * 
+         * return multiply;
          */
-        
+
         LList product = new LList();
         // If any operand is zero, return zero.
-        if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2.length() == 1 && (int)int2.curr.element() == 0) {
+        if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
+            .length() == 1 && (int)int2.curr.element() == 0) {
             product.insert(0);
             return product;
         }
@@ -480,11 +480,15 @@ public class BigNumArithmetic {
         // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
-
+        int zerocount = 0;
         while ((int1 != null && int1.curr.element() != null || int2 != null
-            && int2.curr.element() != null || transport != 0) && !int2.isAtEnd()) {
+            || transport != 0) && int2.isAtEnd() != true) {
             for (int i = 0; i < int1.length(); i++) {
-             // Values are either the digit or zero.
+                // Values are either the digit or zero.
+                if ((int)int1.curr.element() == 0 && (int)int2.curr
+                    .element() == 0) {
+                    zerocount++;
+                }
                 int val1;
                 if (int1.curr.element() != null)
                     val1 = int1 != null && int1.curr != null
@@ -505,48 +509,58 @@ public class BigNumArithmetic {
 
                 int1.next();
                 product.insert(mult);
+
             }
+            int1.moveToStart();
             int2.next();
+        }
+        if (zerocount >= 1) {
+            product.moveToEnd();
+            product.prev();
+            for (int i = 0; i < zerocount; i++) {
+                product.remove();
+                product.prev();
+            }
         }
         return product;
     }
 
-//    /**
-//     * 
-//     * @param result
-//     * @param int1
-//     * @param digit
-//     * @param position
-//     */
-//    private void multiplySingle(
-//        LList result,
-//        LList int1,
-//        int digit,
-//        int position) {
+// /**
+// *
+// * @param result
+// * @param int1
+// * @param digit
+// * @param position
+// */
+// private void multiplySingle(
+// LList result,
+// LList int1,
+// int digit,
+// int position) {
 //
-//        int transport = 0;
+// int transport = 0;
 //
-//        int1.moveToEnd();
-//        while (int1.curr != null && int1.curr.element() != null) {
-//            int value = (int)int1.curr.element();
-//            int product = value * digit + transport;
-//            transport = product / 10;
-//            product %= 10;
-//            result.insert(product);
-//            int1.moveToPrev();
-//        }
-//        if (transport > 0) {
-//            updateResult(result, transport, position);
-//        }
+// int1.moveToEnd();
+// while (int1.curr != null && int1.curr.element() != null) {
+// int value = (int)int1.curr.element();
+// int product = value * digit + transport;
+// transport = product / 10;
+// product %= 10;
+// result.insert(product);
+// int1.moveToPrev();
+// }
+// if (transport > 0) {
+// updateResult(result, transport, position);
+// }
 //
-//    }
+// }
 //
 //
-//    private void updateResult(LList result, int value, int position) {
-//        result.moveToPos(position);
-//        int current = (int)result.curr.element();
-//        result.remove();
-//        result.insert(current + value);
+// private void updateResult(LList result, int value, int position) {
+// result.moveToPos(position);
+// int current = (int)result.curr.element();
+// result.remove();
+// result.insert(current + value);
 //
-//    }
+// }
 }
