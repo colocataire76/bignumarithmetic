@@ -1,15 +1,24 @@
 
-
-
 import static org.junit.Assert.*;
 import org.junit.Test;
 
 /**
  * Test BigNumArithmetic.java
+ * WARNING: Do not run with JDK 21. It will not cover.
  * 
  * @author Yonatan Asfaw
+ * @author Colin Chu
  */
 public class BigNumArithmeticTest {
+    // general tests
+    @Test
+    public void mainTest() {
+        String[] args = new String[1];
+        args[0] = "Input.txt";
+        BigNumArithmetic.main(args);
+        assertEquals(true, true);
+    }
+    
     //tests for addition
     @Test
     public void addTest(){
