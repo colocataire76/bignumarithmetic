@@ -1,6 +1,6 @@
 public interface Stack { // Stack class ADT
     // Reinitialize the stack.
-    public void clear();
+//    public void clear();
 
 
     // Push "it" onto the top of the stack
@@ -11,14 +11,14 @@ public interface Stack { // Stack class ADT
     public Object pop();
 
 
-    // Return a copy of the top element
-    public Object topValue();
-
-
-    // Return the number of elements in the stack
-    public int length();
-
-
-    // Return true if the stack is empty
-    public boolean isEmpty();
+//    // Return a copy of the top element
+//    public Object topValue();
+//
+//
+//    // Return the number of elements in the stack
+//    public int length();
+//
+//
+//    // Return true if the stack is empty
+//    public boolean isEmpty();
 }

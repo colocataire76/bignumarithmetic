@@ -10,9 +10,9 @@ class LList implements List {
     private int listSize; // Size of list
 
     // Constructors
-    LList(int size) {
-        this();
-    } // Constructor -- Ignore size
+//    LList(int size) {
+//        this();
+//    } // Constructor -- Ignore size
 
 
     LList() {
@@ -101,24 +101,24 @@ class LList implements List {
 
 
     // Return the position of the current element
-    public int currPos() {
-        Link temp = head.next();
-        int i;
-        for (i = 0; curr != temp; i++)
-            temp = temp.next();
-        return i;
-    }
-
-
-    // Move down list to "pos" position
-    public boolean moveToPos(int pos) {
-        if ((pos < 0) || (pos > listSize))
-            return false;
-        curr = head.next();
-        for (int i = 0; i < pos; i++)
-            curr = curr.next();
-        return true;
-    }
+//    public int currPos() {
+//        Link temp = head.next();
+//        int i;
+//        for (i = 0; curr != temp; i++)
+//            temp = temp.next();
+//        return i;
+//    }
+//
+//
+//    // Move down list to "pos" position
+//    public boolean moveToPos(int pos) {
+//        if ((pos < 0) || (pos > listSize))
+//            return false;
+//        curr = head.next();
+//        for (int i = 0; i < pos; i++)
+//            curr = curr.next();
+//        return true;
+//    }
 
 
     // Return true if current position is at end of the list
@@ -138,35 +138,35 @@ class LList implements List {
 
 
     // Check if the list is empty
-    public boolean isEmpty() {
-        return listSize == 0;
-    }
+//    public boolean isEmpty() {
+//        return listSize == 0;
+//    }
     
     // END OF OPENDSA STANDARD METHODS
     
-    public void revert() {
-        Link prev = null;
-        Link current = head.next();
-        Link next = null;
-        while (current != null) {
-            next = current.next();
-            current.setNext(prev);
-            prev = current;
-            current = next;
-        }
-        tail = head.next();
-        head.setNext(prev);
-    }
-    // Move curr one step left; no change if now at front
-    public void moveToPrev() {
-        if (head.next() == curr)
-            return; // No previous element
-
-        // Traverse down the list to find the previous element
-        Link temp = head;
-        while (temp.next() != curr)
-            temp = temp.next();
-
-        curr = temp;
-    }
+//    public void revert() {
+//        Link prev = null;
+//        Link current = head.next();
+//        Link next = null;
+//        while (current != null) {
+//            next = current.next();
+//            current.setNext(prev);
+//            prev = current;
+//            current = next;
+//        }
+//        tail = head.next();
+//        head.setNext(prev);
+//    }
+//    // Move curr one step left; no change if now at front
+//    public void moveToPrev() {
+//        if (head.next() == curr)
+//            return; // No previous element
+//
+//        // Traverse down the list to find the previous element
+//        Link temp = head;
+//        while (temp.next() != curr)
+//            temp = temp.next();
+//
+//        curr = temp;
+//    }
 }

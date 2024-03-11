@@ -10,17 +10,17 @@ class LStack implements Stack {
     }
 
 
-    LStack(int size) {
-        top = null;
-        size = 0;
-    }
-
-
-    // Reinitialize stack
-    public void clear() {
-        top = null;
-        size = 0;
-    }
+//    LStack(int size) {
+//        top = null;
+//        size = 0;
+//    }
+//
+//
+//    // Reinitialize stack
+//    public void clear() {
+//        top = null;
+//        size = 0;
+//    }
 
 
     // Put "it" on stack
@@ -42,21 +42,21 @@ class LStack implements Stack {
     }
 
 
-    public Object topValue() { // Return top value
-        if (top == null)
-            return null;
-        return top.element();
-    }
-
-
-    // Return stack length
-    public int length() {
-        return size;
-    }
-
-
-    // Check if the stack is empty
-    public boolean isEmpty() {
-        return size == 0;
-    }
+//    public Object topValue() { // Return top value
+//        if (top == null)
+//            return null;
+//        return top.element();
+//    }
+//
+//
+//    // Return stack length
+//    public int length() {
+//        return size;
+//    }
+//
+//
+//    // Check if the stack is empty
+//    public boolean isEmpty() {
+//        return size == 0;
+//    }
 }

@@ -42,11 +42,11 @@ public interface List { // List class ADT
 
 
     // Return the position of the current element
-    public int currPos();
+//    public int currPos();
 
 
     // Set the current position to "pos"
-    public boolean moveToPos(int pos);
+//    public boolean moveToPos(int pos);
 
 
     // Return true if current position is at end of the list
@@ -57,5 +57,5 @@ public interface List { // List class ADT
     public Object getValue() throws NoSuchElementException;
 
 
-    public boolean isEmpty();
+//    public boolean isEmpty();
 }

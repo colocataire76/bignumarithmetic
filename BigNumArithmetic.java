@@ -5,7 +5,10 @@ import java.io.IOException;
 import java.util.Scanner;
 
 /**
- * Perform arithmetic operations for Reverse Polish Notation inputs
+ * Perform arithmetic operations for Reverse Polish Notation input files.
+ * 
+ * @author Colin Chu
+ * @author Yonatan Asfaw
  */
 public class BigNumArithmetic {
 
@@ -22,6 +25,7 @@ public class BigNumArithmetic {
         }
         else if (!args[0].endsWith(".txt")) {
             System.err.println("BigNumArithmetic only accepts a .txt file.");
+            return;
         }
 
         // This is a static method that requires a reference to its class.
