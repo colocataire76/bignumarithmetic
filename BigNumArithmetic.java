@@ -92,7 +92,6 @@ public class BigNumArithmetic {
             // We don't need these anymore.
             linetemp = null;
             linet = null;
-            System.gc();
             /**
              * A for loop is needed to iterate through each
              * String for making linked lists to push into the stack.
