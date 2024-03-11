@@ -16,7 +16,6 @@ public class BigNumArithmeticTest {
         String[] args = new String[1];
         args[0] = "Input.txt";
         BigNumArithmetic.main(args);
-        assertEquals(true, true);
     }
     
     //tests for addition
@@ -43,7 +42,25 @@ public class BigNumArithmeticTest {
     //tests for subtraction
     @Test
     public void subtractTest(){
-        
+        BigNumArithmetic main = new BigNumArithmetic();
+        LList sub1 = new LList();
+        sub1.insert(5);
+        sub1.insert(8);
+        sub1.insert(3);
+        sub1.insert(0);
+        LList sub2 = new LList();
+        sub2.insert(4);
+        sub2.insert(1);
+        sub2.insert(0);
+        LList diff = main.subtract(sub1, sub2);
+        diff.moveToStart();
+        assertEquals((int)diff.getValue(), 0);
+        diff.next();
+        assertEquals((int)diff.getValue(), 2);
+        diff.next();
+        assertEquals((int)diff.getValue(), 4);
+        diff.next();
+        assertEquals((int)diff.getValue(), 5);
     }
     
     //tests for multiplication
