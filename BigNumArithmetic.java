@@ -55,7 +55,7 @@ public class BigNumArithmetic {
             String linet = filescan.nextLine();
 
             // If it is empty, get the next line.
-            while (linet.isBlank()) {
+            while (linet.equals("")) {
                 linet = filescan.nextLine();
             }
             String[] linetemp = linet.split("[\t ]");
@@ -217,7 +217,7 @@ public class BigNumArithmetic {
                     // The new string has no leading zeroes
                     String newline = line[i].substring(ind);
                     // If it is blank, it itself is zero.
-                    if (newline.isBlank())
+                    if (newline.equals(""))
                         newline = "0";
                     // Append each character into the linked list as an integer
                     for (int j = 0; j < newline.length(); j++) {
