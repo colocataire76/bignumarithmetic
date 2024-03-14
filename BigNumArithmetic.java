@@ -175,9 +175,19 @@ public class BigNumArithmetic {
                     int1.moveToStart();
                     difference.moveToStart();
 
-                    for (int j = 0; j < difference.length(); j++) {
-                        result = difference.getValue() + result;
-                        difference.next();
+                    if (subcount >= 1) {
+                        // If we have added before, change the result to fit.
+                        result = "";
+                        for (int j = 0; j < difference.length(); j++) {
+                            result = difference.curr.element() + result;
+                            difference.next();
+                        }
+                    }
+                    else {
+                        for (int j = 0; j < difference.length(); j++) {
+                            result = difference.curr.element() + result;
+                            difference.next();
+                        }
                     }
 
                     // ind counts how many zeroes have to be cut.
@@ -215,9 +225,19 @@ public class BigNumArithmetic {
                     int1.moveToStart();
                     product.moveToStart();
 
-                    for (int j = 0; j < product.length(); j++) {
-                        result += product.getValue();
-                        product.next();
+                    if (mulcount >= 1) {
+                        // If we have added before, change the result to fit.
+                        result = "";
+                        for (int j = 0; j < product.length(); j++) {
+                            result += product.curr.element();
+                            product.next();
+                        }
+                    }
+                    else {
+                        for (int j = 0; j < product.length(); j++) {
+                            result += product.curr.element();
+                            product.next();
+                        }
                     }
                     mulcount++;
                 }
@@ -370,7 +390,7 @@ public class BigNumArithmetic {
             // gets value from int1 or 0 if int1 is null
             int val1;
             //check if the current element is null or not
-            if (int1.curr.element() != null)
+            if (int1.curr.element() != null && int1.curr != null)
                 val1 = int1 != null && int1.curr != null
                         ? (int)int1.curr.element()
                         : 0;
@@ -379,7 +399,7 @@ public class BigNumArithmetic {
             // gets value from int2 or 0 if int2 is null
             int val2;
             //check if the current element is null or not
-            if (int2.curr.element() != null)
+            if (int2.curr.element() != null && int2.curr != null)
                 val2 = int1 != null && int2.curr != null
                         ? (int)int2.curr.element()
                         : 0;
@@ -399,9 +419,9 @@ public class BigNumArithmetic {
             curr.insert(subtracted);
             // moves to the next digits in int1 and int2
             if (int1 != null && int1.curr != null)
-                int1.curr = int1.curr.next();
+                int1.next();
             if (int2 != null && int2.curr != null)
-                int2.curr = int2.curr.next();
+                int2.next();
             // moving to the next number in the result list
             if (curr.curr.next() == null) {
                 // creating a node if the next up node is null
@@ -529,6 +549,8 @@ public class BigNumArithmetic {
                 product.prev();
             }
         }
+        if (transport > 0)
+            product.insert(transport);
         //returns the product
         return product;
     }
