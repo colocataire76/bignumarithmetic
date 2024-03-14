@@ -13,8 +13,20 @@ public class BigNumArithmeticTest {
     // general tests
     @Test
     public void mainTest() {
+        // normal test
         String[] args = new String[1];
         args[0] = "Input.txt";
+        BigNumArithmetic.main(args);
+        // with more than one argument
+        args = new String[2];
+        args[1] = "";
+        BigNumArithmetic.main(args);
+        args = new String[1];
+        // with something that is not a test file
+        args[0] = "adawavaeaw";
+        BigNumArithmetic.main(args);
+        // with an invalid text file
+        args[0] = "jnaijdawda.txt";
         BigNumArithmetic.main(args);
     }
     

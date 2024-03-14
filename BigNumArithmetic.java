@@ -17,11 +17,10 @@ public class BigNumArithmetic {
      */
     public static void main(String[] args) {
         if (args.length > 1) {
-            System.err.println("BigNumArithmetic only accepts one text file.");
             return;
         }
         else if (!args[0].endsWith(".txt")) {
-            System.err.println("BigNumArithmetic only accepts a .txt file.");
+            return;
         }
 
         // This is a static method that requires a reference to its class.
@@ -107,12 +106,17 @@ public class BigNumArithmetic {
             for (int i = 0; i < line.length; i++) {
                 LList op = new LList();
                 if (line[i].equals("+")) {
-                    if (addcount >= 1)
-                        int2 = temp;
+                    if (addcount >= 1) {
+                        int2 = new LList();
+                        for (int j = 0; j < result.length(); j++) {
+                            int2.insert((int)Integer.parseInt(Character.toString(
+                                    result.charAt(j))));
+                        }
+                    }
                     else
                         int2 = (LList)ops.pop();
-                    int1 = (LList)ops.pop();
                     int2.moveToStart();
+                    int1 = (LList)ops.pop();
                     int1.moveToStart();
                     LList sum = bna.add(int1, int2);
                     temp = sum;
@@ -128,7 +132,7 @@ public class BigNumArithmetic {
                         sum.moveToStart();
                         sum.prev();
                         for (int j = 0; j < sum.length(); j++) {
-                            result = sum.getValue() + result;
+                            result = sum.curr.element() + result;
                             sum.next();
                         }
                     }
@@ -136,27 +140,35 @@ public class BigNumArithmetic {
                         // If we have added before, change the result to fit.
                         result = "";
                         for (int j = 0; j < sum.length(); j++) {
-                            result += sum.getValue();
+                            result += sum.curr.element();
                             sum.next();
                         }
                     }
                     else {
                         for (int j = 0; j < sum.length(); j++) {
-                            result += sum.getValue();
+                            result += sum.curr.element();
                             sum.next();
                         }
                     }
+                    sum.moveToStart();
+                    temp.moveToStart();
                     addcount++;
                 }
                 else if (line[i].equals("-")) {
-                    if (subcount >= 1)
-                        ;
+                    if (subcount >= 1) {
+                        int2 = new LList();
+                        for (int j = 0; j < result.length(); j++) {
+                            int2.insert((int)Integer.parseInt(Character.toString(
+                                    result.charAt(j))));
+                        }
+                    }
                     else
                         int2 = (LList)ops.pop();
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList difference = bna.subtract(int1, int2);
+                    temp = difference;
                     // After adding, make sure we are at the end of
                     // each linked list
                     int2.moveToStart();
@@ -183,14 +195,20 @@ public class BigNumArithmetic {
                     subcount++;
                 }
                 else if (line[i].equals("*")) {
-                    if (mulcount >= 1)
-                        ;
+                    if (mulcount >= 1) {
+                        int2 = new LList();
+                        for (int j = 0; j < result.length(); j++) {
+                            int2.insert((int)Integer.parseInt(Character.toString(
+                                    result.charAt(j))));
+                        }
+                    }
                     else
                         int2 = (LList)ops.pop();
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
                     LList product = bna.multiply(int1, int2);
+                    temp = product;
                     // After adding, make sure we are at the end of
                     // each linked list
                     int2.moveToStart();
@@ -264,13 +282,13 @@ public class BigNumArithmetic {
         else if (int2.length() == 1 && (int)int2.curr.element() == 0) {
             return int1;
         }
-        int carry = 0;
+        int transport = 0;
         // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
         //a while loop that checks whether int1,int2 and current element are null or not and if its not null then it goes through it
         while (int1 != null && int1.curr.element() != null || int2 != null
-                && int2.curr.element() != null || carry != 0) {
+                && int2.curr.element() != null || transport != 0) {
             // Values are either the digit or zero.
             int val1;
             if (int1.curr.element() != null)
@@ -286,9 +304,9 @@ public class BigNumArithmetic {
                         : 0;
             else
                 val2 = 0;
-            // Split the two digits and carry one to the other.
-            int added = val1 + val2 + carry;
-            carry = added / 10;
+            // halfed the digit and transport it to the other
+            int added = val1 + val2 + transport;
+            transport = added / 10;
             added %= 10;
 //moves to the next
             int1.next();
