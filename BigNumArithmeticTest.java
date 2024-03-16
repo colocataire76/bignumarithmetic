@@ -60,7 +60,7 @@ public class BigNumArithmeticTest {
         BigNumArithmetic main = new BigNumArithmetic();
         // sub1 = 5830
         LList sub1 = new LList();
-        sub1.insert(5);
+        sub1.insert(-5);
         sub1.insert(8);
         sub1.insert(3);
         sub1.insert(0);
@@ -89,7 +89,7 @@ public class BigNumArithmeticTest {
         // mul1 = 256
         LList mul1 = new LList();
         mul1.insert(2);
-        mul1.insert(5);
+        mul1.insert(-5);
         mul1.insert(6);
         // mul2 = 2
         LList mul2 = new LList();

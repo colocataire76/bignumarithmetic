@@ -294,6 +294,22 @@ public class BigNumArithmetic {
      * @return
      */
     public LList add(LList int1, LList int2) {
+        int1.moveToStart();
+        for (int i = 0; i < int1.length(); i++) {
+            if ((int)int1.curr.element() < 0) {
+                int1.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int1.next();
+        }
+        int1.moveToStart();
+        int2.moveToStart();
+        for (int i = 0; i < int2.length(); i++) {
+            if ((int)int2.curr.element() < 0) {
+                int2.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int2.next();
+        }
+        int2.moveToStart();
         LList sum = new LList();
         // If any operand is zero, return the other integer.
         if (int1.length() == 1 && (int)int1.curr.element() == 0) {
@@ -348,6 +364,22 @@ public class BigNumArithmetic {
      * @return LList with difference
      */
     public LList subtract(LList int1, LList int2) {
+        int1.moveToStart();
+        for (int i = 0; i < int1.length(); i++) {
+            if ((int)int1.curr.element() < 0) {
+                int1.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int1.next();
+        }
+        int1.moveToStart();
+        int2.moveToStart();
+        for (int i = 0; i < int2.length(); i++) {
+            if ((int)int2.curr.element() < 0) {
+                int2.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int2.next();
+        }
+        int2.moveToStart();
         // by calling upon the comparison helper it then compares the length so
         // that it can know what number is greater then it calls the subtracter
         // method and outputs the solution
@@ -491,7 +523,22 @@ public class BigNumArithmetic {
      */
     // a function that compute multiplication and returns value
     public LList multiply(LList int1, LList int2) {
-
+        int1.moveToStart();
+        for (int i = 0; i < int1.length(); i++) {
+            if ((int)int1.curr.element() < 0) {
+                int1.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int1.next();
+        }
+        int1.moveToStart();
+        int2.moveToStart();
+        for (int i = 0; i < int2.length(); i++) {
+            if ((int)int2.curr.element() < 0) {
+                int2.curr.setElement((int)int1.curr.element() * -1); 
+            }
+            int2.next();
+        }
+        int2.moveToStart();
         LList product = new LList();
         LList sum = new LList();
         // If any operand is zero, return zero.
