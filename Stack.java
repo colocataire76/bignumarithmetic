@@ -15,8 +15,8 @@ public interface Stack { // Stack class ADT
 //    public Object topValue();
 //
 //
-//    // Return the number of elements in the stack
-//    public int length();
+    // Return the number of elements in the stack
+    public int length();
 //
 //
 //    // Return true if the stack is empty

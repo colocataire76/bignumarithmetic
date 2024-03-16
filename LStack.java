@@ -49,10 +49,10 @@ class LStack implements Stack {
 //    }
 //
 //
-//    // Return stack length
-//    public int length() {
-//        return size;
-//    }
+    // Return stack length
+    public int length() {
+        return size;
+    }
 //
 //
 //    // Check if the stack is empty

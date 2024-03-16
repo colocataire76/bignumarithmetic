@@ -361,7 +361,9 @@ public class BigNumArithmetic {
             // if int2 is greater than int1 then add a negative sign to the
             // solution
             LList solution = subtracter(int2, int1);
-            solution.curr.setElement(-1 * (int)solution.curr.element());
+//            solution.moveToEnd();
+//            solution.prev();
+//            solution.curr.setElement(-1 * (int)solution.curr.element());
             return solution;
         }
 
@@ -491,6 +493,7 @@ public class BigNumArithmetic {
     public LList multiply(LList int1, LList int2) {
 
         LList product = new LList();
+        LList sum = new LList();
         // If any operand is zero, return zero.
         if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
                 .length() == 1 && (int)int2.curr.element() == 0) {
@@ -501,22 +504,20 @@ public class BigNumArithmetic {
         // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
-        int zerocount = 0;
+        LStack nums = new LStack();
+        int hasmultiplied = 0;
         //a while loop that checks whether int1,int2 and current element are null or not and also if transport is 0 or not if all is not null then it goes through it
         while ((int1 != null && int1.curr.element() != null || int2 != null
                 || transport != 0) && int2.isAtEnd() != true) {
             for (int i = 0; i < int1.length(); i++) {
                 // Values are either the digit or zero.
-                if ((int)int1.curr.element() == 0 && (int)int2.curr
-                        .element() == 0) {
-                    zerocount++;
-                }
                 int val1;
                 //checks if the current element is null or not
                 if (int1.curr.element() != null)
                     val1 = int1 != null && int1.curr != null
                             ? (int)int1.curr.element()
-                            : 0;
+
+                                : 0;
                 else
                     val1 = 0;
                 int val2;
@@ -529,28 +530,48 @@ public class BigNumArithmetic {
                     val2 = 0;
                 //a multiply variable that computes multiplication
                 int mult = val1 * val2 + transport;
+                
+                
                 transport = mult / 10;
+                
                 mult %= 10;
 
                 int1.next();
                 //inserts the value obtained via multiplication
-                product.insert(mult);
+                product.append(mult);
 
-            }
+            } // end of for loop
+            if (transport > 0)
+                product.append(transport);
+            for (int i = 0; i < hasmultiplied; i++)
+                product.insert(0);
+            product.moveToStart();
+            nums.push(product);
             int1.moveToStart();
             int2.next();
-        }
-        //if the number of zero is greater or equals to 1 then move the product to the end
-        if (zerocount >= 1) {
-            product.moveToEnd();
-            product.prev();
-            for (int i = 0; i < zerocount; i++) {
-                product.remove();
-                product.prev();
+            product = new LList();
+            transport = 0;
+            hasmultiplied++;
+        } // end of while loop
+        
+        LList temp = new LList();
+        int len = 0;
+        while (len <= nums.length()) {
+            LList sumint1;
+                sumint1 = (LList)nums.pop();
+            if (sumint1 == null)
+                break;
+            len++;
+            LList sumint2 = (LList)nums.pop();
+            if (sumint2 == null) {
+                sumint2 = temp;
             }
+            sum = add(sumint1, sumint2);
+            temp = sum;
+            len++;
         }
-        if (transport > 0)
-            product.insert(transport);
+        product = sum;
+
         //returns the product
         return product;
     }
