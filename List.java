@@ -18,7 +18,7 @@ public interface List { // List class ADT
 
 
     // Remove and return the current element
-    public Object remove() throws NoSuchElementException;
+//    public Object remove() throws NoSuchElementException;
 
 
     // Set the current position to the start of the list

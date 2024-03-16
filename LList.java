@@ -50,19 +50,19 @@ class LList implements List {
 
 
     // Remove and return current element
-    public Object remove() throws NoSuchElementException {
-        if (curr == tail) // Nothing to remove
-            throw new NoSuchElementException("remove() in LList has current of "
-                    + curr + " and size of " + listSize
-                    + " that is not a a valid element");
-        Object it = curr.element(); // Remember value
-        curr.setElement(curr.next().element()); // Pull forward the next element
-        if (curr.next() == tail)
-            tail = curr; // Removed last, move tail
-        curr.setNext(curr.next().next()); // Point around unneeded link
-        listSize--; // Decrement element count
-        return it; // Return value
-    }
+//    public Object remove() throws NoSuchElementException {
+//        if (curr == tail) // Nothing to remove
+//            throw new NoSuchElementException("remove() in LList has current of "
+//                    + curr + " and size of " + listSize
+//                    + " that is not a a valid element");
+//        Object it = curr.element(); // Remember value
+//        curr.setElement(curr.next().element()); // Pull forward the next element
+//        if (curr.next() == tail)
+//            tail = curr; // Removed last, move tail
+//        curr.setNext(curr.next().next()); // Point around unneeded link
+//        listSize--; // Decrement element count
+//        return it; // Return value
+//    }
 
 
     public void moveToStart() {
