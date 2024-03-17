@@ -109,8 +109,8 @@ public class BigNumArithmetic {
                     if (addcount >= 1) {
                         int2 = new LList();
                         for (int j = 0; j < result.length(); j++) {
-                            int2.insert((int)Integer.parseInt(Character.toString(
-                                    result.charAt(j))));
+                            int2.insert((int)Integer.parseInt(Character
+                                .toString(result.charAt(j))));
                         }
                     }
                     else
@@ -118,7 +118,12 @@ public class BigNumArithmetic {
                     int2.moveToStart();
                     int1 = (LList)ops.pop();
                     int1.moveToStart();
-                    LList sum = bna.add(int1, int2);
+                    LList sum;
+                    if (bna.comparing(int1, int1.length(), int2, 
+                        int2.length()) >= 0)
+                        sum = bna.add(int1, int2);
+                    else
+                        sum = bna.add(int2, int1);
                     temp = sum;
                     // After adding, make sure we are at the end of
                     // each linked list
@@ -158,8 +163,8 @@ public class BigNumArithmetic {
                     if (subcount >= 1) {
                         int2 = new LList();
                         for (int j = 0; j < result.length(); j++) {
-                            int2.insert((int)Integer.parseInt(Character.toString(
-                                    result.charAt(j))));
+                            int2.insert((int)Integer.parseInt(Character
+                                .toString(result.charAt(j))));
                         }
                     }
                     else
@@ -208,8 +213,8 @@ public class BigNumArithmetic {
                     if (mulcount >= 1) {
                         int2 = new LList();
                         for (int j = 0; j < result.length(); j++) {
-                            int2.insert((int)Integer.parseInt(Character.toString(
-                                    result.charAt(j))));
+                            int2.insert((int)Integer.parseInt(Character
+                                .toString(result.charAt(j))));
                         }
                     }
                     else
@@ -217,7 +222,12 @@ public class BigNumArithmetic {
                     int1 = (LList)ops.pop();
                     int2.moveToStart();
                     int1.moveToStart();
-                    LList product = bna.multiply(int1, int2);
+                    LList product;
+                    if (bna.comparing(int1, int1.length(), int2, 
+                        int2.length()) >= 0)
+                        product = bna.multiply(int1, int2);
+                    else
+                        product = bna.multiply(int2, int1);
                     temp = product;
                     // After adding, make sure we are at the end of
                     // each linked list
@@ -260,7 +270,7 @@ public class BigNumArithmetic {
                     // Append each character into the linked list as an integer
                     for (int j = 0; j < newline.length(); j++) {
                         op.insert((int)Integer.parseInt(Character.toString(
-                                newline.charAt(j))));
+                            newline.charAt(j))));
                     }
                     ops.push(op);
                 }
@@ -297,7 +307,7 @@ public class BigNumArithmetic {
         int1.moveToStart();
         for (int i = 0; i < int1.length(); i++) {
             if ((int)int1.curr.element() < 0) {
-                int1.curr.setElement((int)int1.curr.element() * -1); 
+                int1.curr.setElement((int)int1.curr.element() * -1);
             }
             int1.next();
         }
@@ -305,7 +315,7 @@ public class BigNumArithmetic {
         int2.moveToStart();
         for (int i = 0; i < int2.length(); i++) {
             if ((int)int2.curr.element() < 0) {
-                int2.curr.setElement((int)int1.curr.element() * -1); 
+                int2.curr.setElement((int)int1.curr.element() * -1);
             }
             int2.next();
         }
@@ -322,34 +332,35 @@ public class BigNumArithmetic {
         // Make sure we are at the start.
         int1.moveToStart();
         int2.moveToStart();
-        //a while loop that checks whether int1,int2 and current element are null or not and if its not null then it goes through it
+        // a while loop that checks whether int1,int2 and current element are
+        // null or not and if its not null then it goes through it
         while (int1 != null && int1.curr.element() != null || int2 != null
-                && int2.curr.element() != null || transport != 0) {
+            && int2.curr.element() != null || transport != 0) {
             // Values are either the digit or zero.
             int val1;
             if (int1.curr.element() != null)
                 val1 = int1 != null && int1.curr != null
-                        ? (int)int1.curr.element()
-                        : 0;
+                    ? (int)int1.curr.element()
+                    : 0;
             else
                 val1 = 0;
             int val2;
             if (int2.curr.element() != null)
                 val2 = int1 != null && int2.curr != null
-                        ? (int)int2.curr.element()
-                        : 0;
+                    ? (int)int2.curr.element()
+                    : 0;
             else
                 val2 = 0;
             // halfed the digit and transport it to the other
             int added = val1 + val2 + transport;
             transport = added / 10;
             added %= 10;
-//moves to the next
+// moves to the next
             int1.next();
             int2.next();
             sum.insert(added);
         }
-        //returns the sum
+        // returns the sum
         return sum;
     }
 
@@ -367,7 +378,7 @@ public class BigNumArithmetic {
         int1.moveToStart();
         for (int i = 0; i < int1.length(); i++) {
             if ((int)int1.curr.element() < 0) {
-                int1.curr.setElement((int)int1.curr.element() * -1); 
+                int1.curr.setElement((int)int1.curr.element() * -1);
             }
             int1.next();
         }
@@ -375,7 +386,7 @@ public class BigNumArithmetic {
         int2.moveToStart();
         for (int i = 0; i < int2.length(); i++) {
             if ((int)int2.curr.element() < 0) {
-                int2.curr.setElement((int)int1.curr.element() * -1); 
+                int2.curr.setElement((int)int1.curr.element() * -1);
             }
             int2.next();
         }
@@ -393,9 +404,9 @@ public class BigNumArithmetic {
             // if int2 is greater than int1 then add a negative sign to the
             // solution
             LList solution = subtracter(int2, int1);
-//            solution.moveToEnd();
-//            solution.prev();
-//            solution.curr.setElement(-1 * (int)solution.curr.element());
+// solution.moveToEnd();
+// solution.prev();
+// solution.curr.setElement(-1 * (int)solution.curr.element());
             return solution;
         }
 
@@ -417,31 +428,32 @@ public class BigNumArithmetic {
         LList curr = difference;
         // borrows from the last subtraction
         int transport = 0;
-        //a while loop that checks whether int1,int2 and current element are null or not and if its not null then it goes through it
+        // a while loop that checks whether int1,int2 and current element are
+        // null or not and if its not null then it goes through it
         while (int1 != null && int1.curr != null && int1.curr.element() != null
-                || int2 != null && int2.curr != null && int2.curr.element() != null
-                || transport != 0) {
+            || int2 != null && int2.curr != null && int2.curr.element() != null
+            || transport != 0) {
             // gets value from int1 or 0 if int1 is null
             int val1;
-            //check if the current element is null or not
+            // check if the current element is null or not
             if (int1.curr.element() != null && int1.curr != null)
                 val1 = int1 != null && int1.curr != null
-                        ? (int)int1.curr.element()
-                        : 0;
+                    ? (int)int1.curr.element()
+                    : 0;
             else
                 val1 = 0;
             // gets value from int2 or 0 if int2 is null
             int val2;
-            //check if the current element is null or not
+            // check if the current element is null or not
             if (int2.curr.element() != null && int2.curr != null)
                 val2 = int1 != null && int2.curr != null
-                        ? (int)int2.curr.element()
-                        : 0;
+                    ? (int)int2.curr.element()
+                    : 0;
             else
                 val2 = 0;
             // compute the difference and stores it
             int subtracted = val1 - val2 - transport;
-            //if the subtract value is less than 0
+            // if the subtract value is less than 0
             if (subtracted < 0) {
                 subtracted += 10;
                 transport = 1;
@@ -477,28 +489,33 @@ public class BigNumArithmetic {
      * @param length2
      * @return
      */
-    //a private method that compares the number so that when subtracting we can subtract smaller number from the greater number
+    // a private method that compares the number so that when subtracting we can
+    // subtract smaller number from the greater number
     private int comparing(LList num1, int length1, LList num2, int length2) {
-    // checks if the length of the first number is greater than the length of the second number and returns 1 if its greater
+        // checks if the length of the first number is greater than the length
+        // of the second number and returns 1 if its greater
         if (length1 > length2) {
             return 1;
         }
-        // checks if the length of the first number is less than the length of the second number and returns -1 if it is less
+        // checks if the length of the first number is less than the length of
+        // the second number and returns -1 if it is less
         else if (length1 < length2) {
             return -1;
 
         }
         else {
-            //a while loop that checks if num1 ,num2 and curr element are null or not
+            // a while loop that checks if num1 ,num2 and curr element are null
+            // or not
             while (num1 != null && num2 != null && num1.curr != null
-                    && num2.curr != null) {
+                && num2.curr != null && num1.curr.element() != null && num2.curr
+                    .element() != null) {
                 int number1 = (int)num1.curr.element();
                 int number2 = (int)num2.curr.element();
-                //if num1 is greater than num2 then return 1
+                // if num1 is greater than num2 then return 1
                 if (number1 > number2) {
                     return 1;
                 }
-                //if num1 is less than num2 then return 0
+                // if num1 is less than num2 then return 0
                 else if (number1 < number2) {
                     return 0;
                 }
@@ -526,7 +543,7 @@ public class BigNumArithmetic {
         int1.moveToStart();
         for (int i = 0; i < int1.length(); i++) {
             if ((int)int1.curr.element() < 0) {
-                int1.curr.setElement((int)int1.curr.element() * -1); 
+                int1.curr.setElement((int)int1.curr.element() * -1);
             }
             int1.next();
         }
@@ -534,7 +551,7 @@ public class BigNumArithmetic {
         int2.moveToStart();
         for (int i = 0; i < int2.length(); i++) {
             if ((int)int2.curr.element() < 0) {
-                int2.curr.setElement((int)int1.curr.element() * -1); 
+                int2.curr.setElement((int)int1.curr.element() * -1);
             }
             int2.next();
         }
@@ -543,7 +560,7 @@ public class BigNumArithmetic {
         LList sum = new LList();
         // If any operand is zero, return zero.
         if (int1.length() == 1 && (int)int1.curr.element() == 0 || int2
-                .length() == 1 && (int)int2.curr.element() == 0) {
+            .length() == 1 && (int)int2.curr.element() == 0) {
             product.insert(0);
             return product;
         }
@@ -553,38 +570,39 @@ public class BigNumArithmetic {
         int2.moveToStart();
         LStack nums = new LStack();
         int hasmultiplied = 0;
-        //a while loop that checks whether int1,int2 and current element are null or not and also if transport is 0 or not if all is not null then it goes through it
+        // a while loop that checks whether int1,int2 and current element are
+        // null or not and also if transport is 0 or not if all is not null then
+        // it goes through it
         while ((int1 != null && int1.curr.element() != null || int2 != null
-                || transport != 0) && int2.isAtEnd() != true) {
+            || transport != 0) && int2.isAtEnd() != true) {
             for (int i = 0; i < int1.length(); i++) {
                 // Values are either the digit or zero.
                 int val1;
-                //checks if the current element is null or not
+                // checks if the current element is null or not
                 if (int1.curr.element() != null)
                     val1 = int1 != null && int1.curr != null
-                            ? (int)int1.curr.element()
+                        ? (int)int1.curr.element()
 
-                                : 0;
+                        : 0;
                 else
                     val1 = 0;
                 int val2;
-                //checks if the current element is null or not
+                // checks if the current element is null or not
                 if (int2.curr.element() != null)
                     val2 = int1 != null && int2.curr != null
-                            ? (int)int2.curr.element()
-                            : 0;
+                        ? (int)int2.curr.element()
+                        : 0;
                 else
                     val2 = 0;
-                //a multiply variable that computes multiplication
+                // a multiply variable that computes multiplication
                 int mult = val1 * val2 + transport;
-                
-                
+
                 transport = mult / 10;
-                
+
                 mult %= 10;
 
                 int1.next();
-                //inserts the value obtained via multiplication
+                // inserts the value obtained via multiplication
                 product.append(mult);
 
             } // end of for loop
@@ -600,12 +618,12 @@ public class BigNumArithmetic {
             transport = 0;
             hasmultiplied++;
         } // end of while loop
-        
+
         LList temp = new LList();
         int len = 0;
         while (len <= nums.length()) {
             LList sumint1;
-                sumint1 = (LList)nums.pop();
+            sumint1 = (LList)nums.pop();
             if (sumint1 == null)
                 break;
             len++;
@@ -619,9 +637,8 @@ public class BigNumArithmetic {
         }
         product = sum;
 
-        //returns the product
+        // returns the product
         return product;
     }
-
 
 }
