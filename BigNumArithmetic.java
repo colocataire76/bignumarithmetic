@@ -134,7 +134,7 @@ public class BigNumArithmetic {
                     // One of these could have been zero.
                     // If so, move it to the end.
                     if (int1 == sum || int2 == sum) {
-                        sum.moveToStart();
+                        sum.moveToEnd();
                         sum.prev();
                         for (int j = 0; j < sum.length(); j++) {
                             result = sum.curr.element() + result;
@@ -179,8 +179,17 @@ public class BigNumArithmetic {
                     int2.moveToStart();
                     int1.moveToStart();
                     difference.moveToStart();
-
-                    if (subcount >= 1) {
+                    
+                 // One of these could have been zero.
+                    // If so, move it to the end.
+                    if (int1 == difference || int2 == difference) {
+                        difference.moveToEnd();
+                        difference.prev();
+                        for (int j = 0; j < difference.length(); j++) {
+                            result = difference.curr.element() + result;
+                            difference.next();
+                        }
+                    } else if (subcount >= 1) {
                         // If we have added before, change the result to fit.
                         result = "";
                         for (int j = 0; j < difference.length(); j++) {
@@ -205,6 +214,8 @@ public class BigNumArithmetic {
                             break;
                         }
                     }
+                    if (result.equals("0"))
+                        ind = 0;
                     // The new string has no leading zeroes
                     result = result.substring(ind);
                     subcount++;
@@ -375,6 +386,7 @@ public class BigNumArithmetic {
      * @return LList with difference
      */
     public LList subtract(LList int1, LList int2) {
+        // disable negative numbers
         int1.moveToStart();
         for (int i = 0; i < int1.length(); i++) {
             if ((int)int1.curr.element() < 0) {
@@ -391,6 +403,11 @@ public class BigNumArithmetic {
             int2.next();
         }
         int2.moveToStart();
+        // zero check
+        if (int1.length() == 1 &&(int)int1.curr.element() == 0)
+            return int2;
+        else if (int2.length() == 1 &&(int)int2.curr.element() == 0)
+            return int1;
         // by calling upon the comparison helper it then compares the length so
         // that it can know what number is greater then it calls the subtracter
         // method and outputs the solution
