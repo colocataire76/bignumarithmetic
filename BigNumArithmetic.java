@@ -412,8 +412,10 @@ public class BigNumArithmetic {
         // that it can know what number is greater then it calls the subtracter
         // method and outputs the solution
         int comparision = comparing(int1, int1.length(), int2, int2.length());
-        // if int2 is greater or equals to int1
-        if (comparision >= 0) {
+        int1.moveToStart();
+        int2.moveToStart();
+        // if int2 is greater than int1
+        if (comparision > 0) {
             return subtracter(int1, int2);
 
         }
@@ -509,6 +511,10 @@ public class BigNumArithmetic {
     // a private method that compares the number so that when subtracting we can
     // subtract smaller number from the greater number
     private int comparing(LList num1, int length1, LList num2, int length2) {
+        num1.moveToEnd();
+        num1.prev();
+        num2.moveToEnd();
+        num2.prev();
         // checks if the length of the first number is greater than the length
         // of the second number and returns 1 if its greater
         if (length1 > length2) {
@@ -523,9 +529,9 @@ public class BigNumArithmetic {
         else {
             // a while loop that checks if num1 ,num2 and curr element are null
             // or not
-            while (num1 != null && num2 != null && num1.curr != null
+            while ((num1 != null && num2 != null && num1.curr != null
                 && num2.curr != null && num1.curr.element() != null && num2.curr
-                    .element() != null) {
+                    .element() != null) && num1.head.next() != num1.curr && num2.head.next() != num2.curr) {
                 int number1 = (int)num1.curr.element();
                 int number2 = (int)num2.curr.element();
                 // if num1 is greater than num2 then return 1
@@ -536,8 +542,8 @@ public class BigNumArithmetic {
                 else if (number1 < number2) {
                     return 0;
                 }
-                num1.curr = num1.curr.next();
-                num2.curr = num2.curr.next();
+                num1.prev();
+                num2.prev();
 
             }
             return -1;
